@@ -33,7 +33,8 @@ leftover money. Nothing rolls over — every month starts fresh.
   a center column with the month plan, live figures, and the spending log, and mirrored side
   panels with each partner's name and personal expenses list. Every field is editable by either
   partner at any time; plan edits autosave live (figures recompute on every keystroke), and
-  expenses can be edited in place or deleted (with a confirm).
+  expenses can be edited in place or removed immediately — only closing a month and discarding
+  unsaved settings ask for confirmation.
 - Profile pick remembered per browser — a convenience, not a login (the app is LAN-only, no
   passwords, by design).
 - Month close: contributions vs actually paid, leftovers after shared/personal costs, the
@@ -46,8 +47,9 @@ leftover money. Nothing rolls over — every month starts fresh.
   ocean, contrast — each with a light AND a dark mode, changing colors, fonts, radii, density and
   shadows together) via the `data-theme` + `data-mode` attributes — styles only, the layout is
   identical for both partners. Dark mode is the mode toggle, not a separate preset.
-- English UI with a language switch; modern accessible frontend built per Google's Modern Web
-  Guidance (see `.vibe/skills/modern-web-guidance`) with a deliberate, non-generic art direction.
+- English and Polish UI with a language switch; modern accessible frontend built per Google's
+  Modern Web Guidance (see `.vibe/skills/modern-web-guidance`) with a deliberate, non-generic art
+  direction.
 
 ## Quick start (Docker Compose, Portainer)
 

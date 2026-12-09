@@ -6,6 +6,12 @@ This document follows anonymization rules A1–A5 and is safe to store in the pu
 
 ## Change log (vs stage-1 spec)
 
+- 2026-12-09: documentation sync, no behaviour change. §2 P3/P5, §3.4 and §4 now match the app
+  as built: the shared pot and the guaranteed/planned/projected leftovers are gone (2.0), themes
+  are six predefined presets instead of free-form colors (1.2), the spending log carries no date
+  field and no planned-item link (2.1), and the live figures are the split bar, both
+  contributions, both leftovers and the settle-up line.
+
 - 2026-11-18: figure explanations are user-facing product behavior — every live figure and
   close/history figure carries a plain caption plus a tooltip with a worked example computed
   from live numbers (see constitution Principle X / 1.10.0). Wording must stay aligned with
@@ -69,11 +75,12 @@ planner" (the name otherwise reads as a security honeypot project).
 - **P2 Proportional split.** Every shared cost total is split by salary share.
 - **P3 Personal stays personal.** Personal obligatory costs belong to one person and reduce
   only that person's leftover. Any personal item may declare a `partnerShare%` (default 0%,
-  both directions). Sharing never changes the shared-pot split.
+  both directions). Sharing never changes the shared-cost split.
 - **P4 Fixed vs variable.** Fixed shared costs (rent, utilities, internet) and variable shared
   costs (groceries, eating out) are separate categories.
-- **P5 Two leftover lines.** "Guaranteed" = salary − 100%-certain payments (fixed shared share
-  + personal obligatory). "Planned" = guaranteed − variable plan share.
+- **P5 Two leftover lines.** "After shared costs" = salary − fixed share − share of shared
+  spending logged so far. "After personal costs" = that − personal spending. Both are each
+  partner's own money; the earlier guaranteed/planned/projected figures were removed in 2.0.
 - **P6 Zero personal data in the repository.** Profiles, themes, categories, currency are
   runtime settings in the database; generic defaults in the repo. The SQLite file lives on a
   volume outside the repo and is gitignored.
@@ -93,11 +100,13 @@ planner" (the name otherwise reads as a security honeypot project).
   with a switch control. Picking a profile is a convenience, not an identity: forms prefill
   with the current profile, but **every field in the app is fillable and editable by either
   profile at any time while the month is open**.
-- **3.4** Per-profile theme, **highly configurable from Settings**: each profile has its own
-  theme colors (accent, background, surface, text) plus a light/dark choice, stored and
-  applied as CSS custom properties. Switching profiles swaps the custom properties only —
-  buttons, highlights, active states change palette. **Layout and information stay identical
-  for both profiles (styles only, never layout).**
+- **3.4** Per-profile theme, **chosen from predefined presets in Settings**: each profile picks
+  one of six theme families (paper, ink, sunrise, berry, ocean, contrast) plus a light or dark
+  mode, stored in the database and applied via the `data-theme` + `data-mode` attributes. A
+  preset changes colors, fonts, radii, density and shadows together; there is no free-form
+  color input. Switching profiles swaps the theme only — buttons, highlights and active states
+  change palette. **Layout and information stay identical for both profiles (styles only,
+  never layout).**
 
 ## 4. Layout — one screen
 
@@ -107,29 +116,33 @@ All app functionality lives on **one screen** (a single page, no separate routes
   asks which profile you are), current month (today's calendar month) + month selector,
   buttons opening Settings / History / Leftover log as slide-over panels on the same page, and
   Close month.
-- **Center column (main functions)**: the current month at a glance — both salaries, fixed
-  shared items (name + amount), variable shared items (name + planned amount) with plan vs
-  actual, the spending log (add expense: date, description, amount, optional link to a planned
-  variable item, optional payer; unplanned total), "transfer after payday" per person,
-  guaranteed / planned / projected leftover per person, spending so far vs plan. Creating a
-  month happens from here when no month is open; creating pre-fills all lists from the most
-  recent month as **editable defaults only** — nothing else carries. Editable while open,
-  locked after closing.
+- **Center column (main functions)**: the current month at a glance — both salaries; fixed
+  shared items (name + amount) and variable shared items (name + planned amount), each with a
+  two-sided split override (blank = salary split); the live figures (split bar with each
+  partner's % of the shared plan, contribution to shared costs, % of own salary, leftover after
+  shared costs, leftover after personal costs, and the settle-up line); and the spending log
+  (add expense: category, description, amount, paid by a partner or by nobody — **no date field
+  and no link to a planned item**; totals of what each partner fronted, and per-category
+  totals). Planned variable amounts are a reference figure only: the app does not show
+  plan-versus-actual. Creating a month happens from here when no month is open; creating
+  pre-fills all lists from the most recent month as **editable defaults only** — nothing else
+  carries. Editable while open, locked after closing.
 - **Left side panel**: Partner A — name + their personal obligatory list (name + amount +
   optional "partner shares %", default 0%).
 - **Right side panel**: Partner B — mirrored exactly.
 
 Every field on the screen is fillable and editable by **either** partner at any time while the
 month is open (3.3). Personal lists sit in the side panels; everything shared sits in the
-center. Fixed costs are never expense entries; a fixed-cost variance is logged as an unplanned
-expense. Closing a month shows the summary (each person's proportional contribution vs what
-they actually paid, leftover after shared costs and after personal costs, the settle-up
-balance line (or an explicit "even"), and the "personal support" section listing every
-shared personal item in money), locks plan and expenses, and stores a frozen summary snapshot
-for History. The Leftover log panel is editable only for the **most recently closed** month
-(entries: amount, category, free note, per profile). History lists closed months newest
-first, read-only. The Settings panel holds profile names, per-profile theme colors (3.4),
-currency (ISO 4217 code), expense categories (editable list), and UI language.
+center. Fixed costs are never expense entries; extra shared spending is logged in the spending
+log like any other expense. Closing a month shows the summary (each person's proportional
+contribution vs what they actually paid, leftover after shared costs and after personal costs,
+the settle-up balance line (or an explicit "even"), and the "personal support" section
+listing every shared personal item in money), locks plan and expenses, and stores a frozen
+summary snapshot for History. The Leftover log panel is editable only for the **most recently
+closed** month (entries: amount, category, free note, per profile). History lists closed months
+newest first, read-only. The Settings panel holds the current profile's name, theme preset and mode
+(3.4), and the app-wide currency (ISO 4217 code), expense categories (editable list) and UI
+language — with a single Save button.
 
 ## 5. Exact money rules
 
