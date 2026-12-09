@@ -87,6 +87,9 @@ in `specs/001-honeypot-app/` (app-spec, spec, research, data-model, contracts, q
 plan, tasks). Zero-dependency Node.js 22+ (`node:http` + `node:sqlite`); run with
 `node src/server.js`, test with `node --test`.
 
+The end-user guide — what every feature does today, written for the two people who use the app
+and kept as the baseline for describing changes — is `docs/user-guide.md`.
+
 ## Screenshots
 
 Added after the first working build, using generic demo data only (anonymization rule A4).
